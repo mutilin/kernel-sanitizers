@@ -13,6 +13,10 @@ static const struct {
 } desc[] = {
 	{ kt_stat_reports, "reports" },
 	{ kt_stat_races, "races" },
+	{ kt_stat_race_disabled, "race_disabled" },
+	{ kt_stat_race_no_thr, "race_no_thr" },
+	{ kt_stat_race_no_stack, "race_no_stack" },
+	{ kt_stat_race_dup, "race_dup" },
 	{ kt_stat_access_read, "access_read" },
 	{ kt_stat_access_write, "access_write" },
 	{ kt_stat_access_size1, "access_size1" },

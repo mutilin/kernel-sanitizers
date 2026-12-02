@@ -77,23 +77,31 @@ void kt_report_race(kt_thr_t *new, kt_race_info_t *info)
 
 	kt_stat_inc(kt_stat_races);
 
-	if (new->report_disable_depth != 0)
+	if (new->report_disable_depth != 0) {
+		kt_stat_inc(kt_stat_race_disabled);
 		return;
+	}
 
 	new_pc = kt_decompress(kt_trace_last_data(new));
 
 	old = kt_thr_get(info->old.tid);
-	if (old == NULL)
+	if (old == NULL) {
+		kt_stat_inc(kt_stat_race_no_thr);
 		return;
+	}
 	kt_trace_restore_state(old, info->old.clock, &old_state);
-	if (old_state.stack.size == 0)
+	if (old_state.stack.size == 0) {
+		kt_stat_inc(kt_stat_race_no_stack);
 		return;
+	}
 	old_pc = kt_decompress(old_state.stack.pc[old_state.stack.size - 1]);
 
 	n = smp_load_acquire(&nracy_pc);
 	for (i = 0; i < n; i += 2) {
-		if (new_pc == racy_pc[i] && old_pc == racy_pc[i + 1])
+		if (new_pc == racy_pc[i] && old_pc == racy_pc[i + 1]) {
+			kt_stat_inc(kt_stat_race_dup);
 			return;
+		}
 	}
 
 	kt_report_begin();

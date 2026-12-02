@@ -360,6 +360,10 @@ struct kt_percpu_sync_s {
 enum kt_stat_e {
 	kt_stat_reports,
 	kt_stat_races,
+	kt_stat_race_disabled,
+	kt_stat_race_no_thr,
+	kt_stat_race_no_stack,
+	kt_stat_race_dup,
 	kt_stat_access_read,
 	kt_stat_access_write,
 	kt_stat_access_size1,
